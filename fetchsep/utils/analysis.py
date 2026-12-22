@@ -448,7 +448,6 @@ def identify_sep_noaa(dates, fluxes, threshold, set_dwell_time=None):
     if set_dwell_time != None:
         dwell_time = set_dwell_time
     
-    
     threshold_crossed = False
     event_ended = False
     ndates = len(dates)
@@ -469,7 +468,16 @@ def identify_sep_noaa(dates, fluxes, threshold, set_dwell_time=None):
     if time_res_sec/60. > 15:
         npoints = 1 #time resolution >15 mins, require one point above threshold
 
+    end_ix = -1
+    end_counter = 0
+    end_tm0 = pd.NaT
     for i in range(ndates):
+        #If get to the end of the time series
+        if i == ndates - 1:
+            event_ended = True
+            if end_ix == -1:
+                end_ix = i
+
         if not threshold_crossed:
             if(fluxes[i] >= threshold):
                 start_counter = 0
@@ -480,11 +488,14 @@ def identify_sep_noaa(dates, fluxes, threshold, set_dwell_time=None):
                 if start_counter == npoints:
                     sep_start_time = dates[i]
                     threshold_crossed = True
+
         if threshold_crossed and not event_ended:
             if (fluxes[i] >= end_threshold):
                 end_counter = 0  #reset if go back above threshold
                 end_tm0 = dates[i] #will catch the last date above threshold
             if (fluxes[i] <= end_threshold): #flux drops below endfac*threshold
+                if end_counter == 0:
+                    end_ix = i
                 end_counter = end_counter + 1
                 elapse = (dates[i]  - end_tm0).total_seconds()
                 #When looking for an end of an event below an operational threshold
@@ -492,9 +503,11 @@ def identify_sep_noaa(dates, fluxes, threshold, set_dwell_time=None):
                 #the fluxes don't fluctuate above threshold again after a little while.
                 if elapse > dwell_time: #N consecutive points longer than dwell time
                     event_ended = True
-                    sep_end_time = dates[i-(end_counter-1)] #correct back time steps
-                    #Double checked some calculated event end times with SWPC and
-                    #this logic gave the correct end times. 2023-04-10 KW
+
+        if threshold_crossed and event_ended:
+            sep_end_time = dates[end_ix]
+            #Double checked some calculated event end times with SWPC and
+            #this logic gave the correct end times. 2023-04-10 KW
 
     return sep_start_time, sep_end_time
 
