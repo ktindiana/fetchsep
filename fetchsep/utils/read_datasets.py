@@ -951,19 +951,19 @@ def check_goesR_data(params):
 
     if params.experiment == "GOES-16":
         prefix = 'sci_sgps-l2-avg5m_g16_' #'sci_sgps-l2-avg1m_g16_'
-        satellite = 'goes16'
+        satellite = 'GOES-16'
 
     if params.experiment == "GOES-17":
         prefix = 'sci_sgps-l2-avg5m_g17_' #'sci_sgps-l2-avg1m_g17_'
-        satellite = 'goes17'
+        satellite = 'GOES-17'
         
     if params.experiment == "GOES-18": #2022-09-13 forward
         prefix = 'sci_sgps-l2-avg5m_g18_' #'sci_sgps-l2-avg1m_g18_'
-        satellite = 'goes18'
+        satellite = 'GOES-18'
 
     if params.experiment == "GOES-19": #2022-09-13 forward
         prefix = 'sci_sgps-l2-avg5m_g19_' #'sci_sgps-l2-avg1m_g19_'
-        satellite = 'goes19'
+        satellite = 'GOES-19'
 
 
     dir = dirs.get_directory(params.experiment+'_SGPS', use_absolute_datapath=params.use_absolute_datapath)
@@ -981,8 +981,9 @@ def check_goesR_data(params):
  
  
         #GOES-R differential data has possible version numbers
-        file_ext = ['_v1-0-1.nc', '_v2-0-0.nc', '_v3-0-0.nc', '_v3-0-1.nc', '_v3-0-2.nc', '_v3-0-3.nc']
-        
+        file_ext = ['_v1-0-1.nc', '_v2-0-0.nc', '_v3-0-0.nc', '_v3-0-1.nc', '_v3-0-2.nc', '_v3-0-3.nc', '_v3-0-4.nc']
+
+
         foundfile = None
         for ext in file_ext:
             fname_data = prefix + date_suffix + ext
@@ -998,7 +999,7 @@ def check_goesR_data(params):
             for ext in file_ext:
                 fname_data = prefix + date_suffix + ext
                 fullpath = os.path.join(dir,fname_data)
-                url=('https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/%s/l2/data/sgps-l2-avg5m/%i/%02i/%s' % (satellite,year,month,fname_data))
+                url=('https://archive.data.noaa.gov/satellite-spaceweather/GOES-R/%s/SEISS/sgps-l2-avg5m/%i/%02i/%s' % (satellite,year,month,fname_data))
                 try:
                     urllib.request.urlopen(url, timeout=5)
                 
