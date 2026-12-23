@@ -940,7 +940,7 @@ def experiment_info(experiment):
                      'energy_bin_centers': calculate_geometric_means([[3.4,6.48],[5.84,11.0],[11.64,23.27],[24.9,38.1],
                         [40.3,73.4],[83.7,98.5],[99.9,118.0],[115.0,143.0],[160.0,242.0],
                         [276.0,404.0],[500.0,-1]]),
-                    'url': 'https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/l2/data/sgps-l2-avg5m/',
+                    'url':  'https://archive.data.noaa.gov/satellite-spaceweather/index.html#GOES-R/GOES-16/SEISS/sgps-l2-avg5m/2025/04/',
                     'kurtosis_cut': 65,
                 },
                 'integral':{

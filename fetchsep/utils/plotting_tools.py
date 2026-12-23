@@ -254,7 +254,7 @@ def opsep_plot_bgfluxes(unique_id, params, fluxes, dates, energy_bins, means, si
             mean = np.nanmean(np.array(means[i]))
             
         legend_label = names.setup_energy_bin_label(energy_bins[i])
-        p = ax.plot_date(dates,maskfluxes, '-', label=legend_label, color=colors[legend_label])
+        p = ax.plot(dates,maskfluxes, '-', label=legend_label, color=colors[legend_label])
         color = p[0].get_color()
         if i==0:
             plt.axhline(mean,color=color,linestyle=':', label="Mean Background")
@@ -1114,10 +1114,10 @@ def opsep_plot_event_definitions(params, all_energy_bins,
 
 
         if not pd.isnull(onset_peaks[i]) and not pd.isnull(onset_peak_times[i]):
-            ax[i].plot_date(onset_peak_times[i],onset_peaks[i],'o',color='black',
+            ax[i].plot(onset_peak_times[i],onset_peaks[i],'o',color='black',
                     label="Onset Peak")
         if not pd.isnull(max_fluxes[i]) and not pd.isnull(max_flux_times[i]):
-            ax[i].plot_date(max_flux_times[i],max_fluxes[i],'s',mfc='none', color='black',
+            ax[i].plot(max_flux_times[i],max_fluxes[i],'s',mfc='none', color='black',
                     label="Max Flux", mew=2)
 
 
