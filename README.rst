@@ -48,12 +48,15 @@ FetchSEP supported data:
 * IMP-8/CPME
 * SEPEM v2 and v3 (if the user has the file)
 * CalGOES (NASA JSC SRAG dataset, if the user has the file)
+* All neutron monitors on nmdb.eu
 * Users may input their own time series files in the appropriate format
+
+Information about all supported experiments is in fetchsep/utils/experiments.py.
 
 Set Up
 ======
 
-FetchSEP and requirements are defined for python version 3.10. Recommend setting up a virtual environment then install libraries in requirements.txt with pip.
+FetchSEP and requirements are defined for python version 3.10 (requirements_python3.10.txt), 3.11 (requirements_python3.11.txt), and 3.13.18 (requirements.txt). Recommend setting up a virtual environment then install libraries in the appropriate requirements*.txt with pip.
 
 Add the fetchsep path to your python path. In the top level fetchsep
 path, fetchsep/, run:
